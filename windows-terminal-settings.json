@@ -1,0 +1,150 @@
+{
+    "$help": "https://aka.ms/terminal-documentation",
+    "$schema": "https://aka.ms/terminal-profiles-schema",
+    "actions": [
+        { "command": { "action": "copy", "singleLine": false }, "keys": "ctrl+c" },
+        { "command": "paste", "keys": "ctrl+v" },
+        { "command": "find", "keys": "ctrl+shift+f" },
+        { "command": { "action": "splitPane", "split": "auto", "splitMode": "duplicate" }, "keys": "alt+shift+d" },
+        { "command": "toggleFocusMode", "keys": "f11" },
+        { "command": { "action": "switchToTab", "index": 0 }, "keys": "ctrl+1" },
+        { "command": { "action": "switchToTab", "index": 1 }, "keys": "ctrl+2" },
+        { "command": "commandPalette", "keys": "ctrl+shift+p" }
+    ],
+    "copyFormatting": "none",
+    "copyOnSelect": false,
+    "defaultProfile": "{0caa0dad-35be-5f56-a8ff-afceeeaa6101}",
+    "focusFollowMouse": false,
+    "initialCols": 120,
+    "initialRows": 36,
+    "profiles": {
+        "defaults": {
+            "colorScheme": "One Dark",
+            "font": {
+                "face": "CaskaydiaCove Nerd Font",
+                "size": 11,
+                "features": { "calt": true, "liga": true },
+                "weight": "normal"
+            },
+            "cursorShape": "bar",
+            "cursorHeight": 25,
+            "intenseTextStyle": "bright",
+            "padding": "12, 10, 12, 10",
+            "opacity": 96,
+            "useAcrylic": true,
+            "scrollbarState": "visible",
+            "antialiasingMode": "grayscale",
+            "altGrAliasing": true,
+            "snapOnInput": true,
+            "historySize": 9001,
+            "closeOnExit": "graceful",
+            "experimental.retroTerminalEffect": false
+        },
+        "list": [
+            {
+                "guid": "{0caa0dad-35be-5f56-a8ff-afceeeaa6101}",
+                "name": "命令提示符",
+                "commandline": "cmd.exe",
+                "hidden": false,
+                "startingDirectory": "%USERPROFILE%",
+                "tabTitle": "cmd"
+            },
+            {
+                "guid": "{61c54bbd-c2c6-5271-96e7-009a87ff44bf}",
+                "name": "Windows PowerShell",
+                "commandline": "powershell.exe -NoLogo",
+                "hidden": false,
+                "startingDirectory": "%USERPROFILE%",
+                "tabTitle": "PowerShell",
+                "icon": "ms-appx:///ProfileIcons/{61c54bbd-c2c6-5271-96e7-009a87ff44bf}.png"
+            },
+            {
+                "guid": "{1e2f3a4b-5c6d-4e7f-8a9b-0c1d2e3f4a5b}",
+                "name": "PowerShell (管理员)",
+                "commandline": "powershell.exe -NoLogo",
+                "hidden": false,
+                "startingDirectory": "%USERPROFILE%",
+                "tabTitle": "PowerShell (admin)"
+            },
+            {
+                "guid": "{b453ae62-4e3d-5e58-b989-0a998ec441b8}",
+                "name": "Azure Cloud Shell",
+                "source": "Windows.Terminal.Azure",
+                "hidden": true
+            }
+        ]
+    },
+    "schemes": [
+        {
+            "name": "One Dark",
+            "background": "#282C34",
+            "foreground": "#D7DAE0",
+            "cursorColor": "#61AFEF",
+            "selectionBackground": "#3E4451",
+            "black": "#282C34",
+            "red": "#E06C75",
+            "green": "#98C379",
+            "yellow": "#E5C07B",
+            "blue": "#61AFEF",
+            "purple": "#C678DD",
+            "cyan": "#56B6C2",
+            "white": "#DCDFE4",
+            "brightBlack": "#5C6370",
+            "brightRed": "#FF7A85",
+            "brightGreen": "#B4DC96",
+            "brightYellow": "#F0D296",
+            "brightBlue": "#82BEFF",
+            "brightPurple": "#DC96EB",
+            "brightCyan": "#78D2DC",
+            "brightWhite": "#FFFFFF"
+        },
+        {
+            "name": "One Dark Soft",
+            "background": "#21252B",
+            "foreground": "#ABB2BF",
+            "cursorColor": "#528BFF",
+            "selectionBackground": "#3E4451",
+            "black": "#21252B",
+            "red": "#E06C75",
+            "green": "#98C379",
+            "yellow": "#E5C07B",
+            "blue": "#61AFEF",
+            "purple": "#C678DD",
+            "cyan": "#56B6C2",
+            "white": "#DCDFE4",
+            "brightBlack": "#5C6370",
+            "brightRed": "#FF7A85",
+            "brightGreen": "#B4DC96",
+            "brightYellow": "#F0D296",
+            "brightBlue": "#82BEFF",
+            "brightPurple": "#DC96EB",
+            "brightCyan": "#78D2DC",
+            "brightWhite": "#FFFFFF"
+        },
+        {
+            "name": "Dracula",
+            "background": "#282A36",
+            "foreground": "#F8F8F2",
+            "cursorColor": "#F8F8F2",
+            "selectionBackground": "#44475A",
+            "black": "#21222C",
+            "red": "#FF5555",
+            "green": "#50FA7B",
+            "yellow": "#F1FA8C",
+            "blue": "#BD93F9",
+            "purple": "#FF79C6",
+            "cyan": "#8BE9FD",
+            "white": "#F8F8F2",
+            "brightBlack": "#6272A4",
+            "brightRed": "#FF6E6E",
+            "brightGreen": "#69FF94",
+            "brightYellow": "#FFFFA5",
+            "brightBlue": "#D6ACFF",
+            "brightPurple": "#FF92DF",
+            "brightCyan": "#A4FFFF",
+            "brightWhite": "#FFFFFF"
+        }
+    ],
+    "themes": [],
+    "keybindings": []
+}

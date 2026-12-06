@@ -1,0 +1,9 @@
+# >>> uv mirror managed block >>>
+# Every value below is a default: set your own beforehand and the mirror steps aside.
+if ($env:UV_INSTALLER_GITHUB_BASE_URL -eq "https://uv.agentsmirror.com/github") { Remove-Item Env:UV_INSTALLER_GITHUB_BASE_URL -ErrorAction SilentlyContinue }
+if (-not $env:UV_INSTALLER_GITHUB_BASE_URL -and -not $env:UV_INSTALLER_GHE_BASE_URL) { $env:UV_INSTALLER_GHE_BASE_URL = "https://uv.agentsmirror.com/github" }
+if (-not $env:UV_PYTHON_DOWNLOADS_JSON_URL) { $env:UV_PYTHON_DOWNLOADS_JSON_URL = "https://uv.agentsmirror.com/metadata/python-downloads-upstream.json" }
+if (-not $env:UV_PYTHON_INSTALL_MIRROR) { $env:UV_PYTHON_INSTALL_MIRROR = "https://uv.agentsmirror.com/python-build-standalone/releases/download" }
+if (-not $env:UV_PYPY_INSTALL_MIRROR) { $env:UV_PYPY_INSTALL_MIRROR = "https://uv.agentsmirror.com/pypy" }
+if (-not $env:UV_DEFAULT_INDEX) { $env:UV_DEFAULT_INDEX = "https://uv.agentsmirror.com/pypi/simple" }
+# <<< uv mirror managed block <<<
