@@ -1,9 +1,41 @@
 # 终端美化 · CMD / PowerShell
 
-为这台机器（Windows 10 IoT Enterprise LTSC 21H2 · 中文 zh-CN）配置的 **cmd + Windows PowerShell 5.1** 终端外观与交互增强。
+给 **cmd + Windows PowerShell 5.1** 配置的外观与交互增强：One Dark 配色、CaskaydiaCove Nerd Font 字体、彩色提示符，以及**仅背景**的亚克力半透明 + 高斯模糊效果。
 
 > 所有改动都在 **当前用户（HKCU / 用户目录）** 范围内，不需要管理员权限。
 > 一次性全部撤销：运行 [revert-console-beautify.ps1](revert-console-beautify.ps1)。
+
+## 环境要求
+
+| 项目 | 要求 |
+| --- | --- |
+| 系统 | Windows 10 / 11（需 DWM 合成器，`Windows 10 IoT Enterprise LTSC 21H2` 等 LTSC 版本同样可用） |
+| 控制台 | 传统 conhost（cmd.exe / powershell.exe.exe）。Windows Terminal 无需本工具 |
+| 权限 | 普通用户即可，全部写入 HKCU 与用户目录 |
+| 依赖 | 无第三方依赖；模糊功能仅用系统 `user32.dll` 未公开接口 |
+
+## 快速开始（其他机器）
+
+```powershell
+# 1. 把整个目录放到用户目录下（例如 %USERPROFILE%\terminal-beautify）
+# 2. 复制运行时文件到生效位置
+$dst = "$env:USERPROFILE\Documents\WindowsPowerShell"
+Copy-Item .\ps-beautify.ps1 "$dst\ps-beautify.ps1" -Force
+Copy-Item .\conhost-acrylic.exe "$env:USERPROFILE\conhost-acrylic.exe" -Force
+Copy-Item .\cmd-beautify.cmd "$env:USERPROFILE\cmd-beautify.cmd" -Force
+
+# 3. cmd 启动时自动执行美化脚本（写入 HKCU，无需管理员）
+Set-ItemProperty 'HKCU:\Software\Microsoft\Command Processor' -Name AutoRun -Value "$env:USERPROFILE\cmd-beautify.cmd"
+
+# 4. PowerShell 加载美化引擎（追加到 profile 末尾）
+Add-Content "$dst\Microsoft.PowerShell_profile.ps1" "`n. '$dst\ps-beautify.ps1'"
+```
+
+字体（可选）：安装 [CaskaydiaCove Nerd Font](https://www.nerdfonts.com/font-downloads) 与 [JetBrains Mono](https://www.jetbrains.com/lp/mono/) 后在注册表 `HKCU\Console\FaceName` 指定。
+
+还原：运行 [revert-console-beautify.ps1](revert-console-beautify.ps1)（会删除上述文件、撤销 AutoRun、导入 `backup/HKCU-Console.reg` 原配置）。
+
+---
 
 ## 效果
 
@@ -55,7 +87,9 @@
 | [conhost-acrylic.exe](conhost-acrylic.exe) | 背景高斯模糊工具（基于 DWM 亚克力效果） |
 | [windows-terminal-settings.json](windows-terminal-settings.json) | Windows Terminal 配置模板（One Dark / Dracula + CaskaydiaCove） |
 | [revert-console-beautify.ps1](revert-console-beautify.ps1) | 一键还原 |
+| [src/conhost-acrylic.cs](src/conhost-acrylic.cs) | 背景模糊工具的完整 C# 源码 |
 | [backup/](backup) | 改动前的原始配置备份 |
+| [LICENSE](LICENSE) | MIT 许可 |
 
 实际生效位置：
 
@@ -143,6 +177,33 @@ HKCU\Console 及两个 powershell.exe 子键                             ← 字
 ```
 
 模板含：One Dark / One Dark Soft / Dracula 三套配色、CaskaydiaCove Nerd Font、96% 亚克力透明、120×36 初始窗口、cmd 与 PowerShell 两个 profile。
+
+---
+
+## 实现原理
+
+### 背景模糊（亚克力）
+
+传统 conhost 没有原生毛玻璃，但 DWM 提供了窗口合成属性接口，可用未公开的 `SetWindowCompositionAttribute` + `ACCENT_POLICY` 开启：
+
+| 字段 | 取值 | 说明 |
+| --- | --- | --- |
+| `AccentState` | `4` | `ACRYLICBLURBEHIND`（亚克力模糊 + tint）|
+| | `3` | `BLURBEHIND`（纯模糊，无 tint）|
+| | `0` | 关闭 |
+| `AccentFlags` | `0` | **不绘制亚克力描边**（否则窗口四周会出现灰色边框）|
+| `GradientColor` | `A0282834` | `AABBGGRR`：`A0` = 63% 不透明，`282834` = One Dark 底色 |
+
+因为模糊只作用于合成背景层，**文字与窗口边框始终完全不透明**。
+
+### 拖动不卡顿
+
+早期版本用定时轮询窗口位置判断是否在移动，会有最多 80ms 的延迟，导致鼠标拖动时"慢半拍"。现版本改用 WinEvent 事件钩子：
+
+- `SetWinEventHook(EVENT_SYSTEM_MOVESIZESTART / MOVESIZEEND)` —— **拖动开始瞬间**关闭模糊、**结束瞬间**恢复，零延迟跟随；
+- `_inDrag` 标志 —— 拖动过程中即使停顿也保持不透明，避免中途反复闪烁；
+- ~100ms 轮询作兜底 —— 覆盖程序化移动（`SetWindowPos` 不触发事件）或钩子注册失败的情况，停稳约 0.4 秒后自动恢复；
+- 窗口关闭后守卫进程自动退出，`FreeConsole` 脱离控制台，不影响 `exit` 命令。
 
 ---
 
